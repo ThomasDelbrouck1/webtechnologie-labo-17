@@ -5,7 +5,12 @@ collapsibles.forEach((collapsible) => {
   context.hidden = true;
 
   collapsible.addEventListener("click", () => {
-    context.hidden = !context.hidden;
-    collapsible.classList.toggle("active");
+    if (context.hidden) {
+      context.hidden = false;
+      collapsible.classList.add("active");
+    } else {
+      context.hidden = true;
+      collapsible.classList.remove("active");
+    }
   });
 });
